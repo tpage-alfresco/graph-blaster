@@ -1,0 +1,10 @@
+{
+  "name": "Shopper",
+  "colour": "#2ec4b6",
+  "design": [
+    {"shape": "polygon", "points": [[-14, 0], [14, 0], [10, 18], [-10, 18]], "fill": "#2ec4b6", "stroke": "#012a4a"},
+    {"shape": "rect", "x": 0, "y": 0, "w": 28, "h": 4, "fill": "#012a4a"},
+    {"shape": "triangle", "x": 0, "y": -10, "w": 12, "h": 14, "fill": "#ffd166"},
+    {"shape": "circle", "x": 0, "y": 9, "w": 8, "fill": "#ffd166"}
+  ]
+}

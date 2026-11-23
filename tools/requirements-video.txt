@@ -1,0 +1,5 @@
+pillow
+imageio
+imageio-ffmpeg
+numpy
+resvg-py

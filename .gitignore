@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/ships/*
+!/ships/.gitkeep
+/*.zip
+/demo/frames/
+/logs/

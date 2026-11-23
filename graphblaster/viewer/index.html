@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Graph Blaster</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>GRAPH <span>BLASTER</span></h1>
+    <div id="clock">Tick <b id="tick">0</b> / <span id="max-ticks">0</span></div>
+    <div id="match" class="pill match" hidden></div>
+    <div id="status" class="pill">connecting…</div>
+    <div id="controls" hidden>
+      <button id="btn-start">Start</button>
+      <button id="btn-pause">Pause</button>
+      <button id="btn-restart" title="Reload the ships directory and build a new map">New game</button>
+      <label>Speed
+        <select id="speed">
+          <option value="150">Very fast</option>
+          <option value="300">Fast</option>
+          <option value="600" selected>Normal</option>
+          <option value="1000">Slow</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main>
+    <section id="board-wrap">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="legend"></div>
+      <div id="overlay" hidden></div>
+    </section>
+    <aside>
+      <h2>Scoreboard</h2>
+      <table id="scoreboard"></table>
+      <h2>Shipment requests</h2>
+      <ul id="requests"></ul>
+      <h2>Events</h2>
+      <ul id="events"></ul>
+    </aside>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
