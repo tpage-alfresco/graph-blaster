@@ -130,7 +130,7 @@ Red Rockets/
 * **Testing.** `python blaster.py check "Red Rockets"` loads every ship in the folder and plays
   them together against the examples. `serve -d "Red Rockets"` does the same in the viewer.
 * **In the game.** Every ship has a `team`, so you can tell teammates from rivals. The game
-  gives teammates no protection: their bombs and crashes hurt you, and a bounty is paid for
-  destroying a teammate, so look before you bomb.
+  gives teammates no protection: their bombs and crashes hurt you, and destroying a teammate
+  pays no bounty, so look before you bomb.
 
 A ship that is not in a team folder is a team of one, named after the ship.
