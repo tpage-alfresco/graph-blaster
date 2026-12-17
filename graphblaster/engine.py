@@ -648,7 +648,7 @@ class Game:
         if killer:
             killer.kills += 1
             killer.victims[ship.name] = killer.victims.get(ship.name, 0) + 1
-            reward = self._bounty(killer) if bounty else 0
+            reward = self._bounty(killer) if bounty and killer.team != ship.team else 0
             if reward:
                 killer.score += reward
                 killer.earned += reward

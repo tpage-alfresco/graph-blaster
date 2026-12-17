@@ -123,7 +123,8 @@ Against someone's warhead-upgraded bomb, the same hull covers the same number of
 **Targeting in detail.** Each level of `targeting` pays 120 points for every other ship your
 bombs destroy (so level 3 pays 360 a kill). You get nothing if one of your own bombs also
 destroys *you* in the same tick, and crashes pay nothing. The bounty is paid for kills only;
-the victim still just loses its usual -50. Teammates are no exception.
+the victim still just loses its usual -50. Destroying a teammate pays no bounty, so points
+cannot be passed around a team by staging kills.
 
 ## The opening phase
 

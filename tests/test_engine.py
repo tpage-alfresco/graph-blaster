@@ -1117,6 +1117,19 @@ class BountyTests(unittest.TestCase):
         self.assertEqual(game.ships[0].score, game.cfg.start_points - game.cfg.death_penalty)
         self.assertEqual(game.ships[0].self_kills, 1)
 
+    def test_no_bounty_for_destroying_a_teammate(self):
+        game, _ = make_game(names=("A", "B", "C"))
+        origin = game.ships[0].node
+        near = [n for n in game.map.adjacent if game.map.hops[origin][n] == 1]
+        game.ships[0].node = far_node(game, origin, game.cfg.blast_range + 2)
+        game.ships[1].node, game.ships[2].node = near[0], near[1]
+        game.ships[1].team = game.ships[0].team
+        game.ships[0].upgrades["targeting"] = 1
+        game.bombs = [bomb(1, origin, 1, "A", game.cfg.blast_range)]
+        game.step()
+        self.assertFalse(game.ships[1].alive)
+        self.assertEqual(game.ships[0].score, game.cfg.start_points + game.cfg.bounty_bonus)
+
     def test_crashes_pay_no_bounty(self):
         game, (a, b) = make_game()
         edge, u, v = plain_edge(game)
