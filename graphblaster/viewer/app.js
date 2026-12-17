@@ -474,6 +474,11 @@ function drawEvents() {
   }
 }
 
+function withTeam(name) {
+  const ship = setup.ships.find((s) => s.name === name);
+  return ship && ship.team && ship.team !== name ? `${name} (${ship.team})` : name;
+}
+
 function drawOverlay() {
   const overlay = $("overlay");
   overlay.replaceChildren();
@@ -485,18 +490,18 @@ function drawOverlay() {
   if (mode === "intermission") {
     const last = match.history[match.history.length - 1];
     html("h3", { textContent: `ROUND ${last.round} COMPLETE` }, overlay);
-    html("p", { textContent: `🏆 ${last.winners.join(" & ")} win${last.winners.length > 1 ? "" : "s"} the round` }, overlay);
+    html("p", { textContent: `🏆 ${last.winners.map(withTeam).join(" & ")} win${last.winners.length > 1 ? "" : "s"} the round` }, overlay);
     const ol = html("ol", {}, overlay);
     Object.keys(match.wins).sort(byWins).forEach((name) =>
-      html("li", { textContent: `${name} — ${"★".repeat(match.wins[name]) || "no wins yet"}` }, ol));
+      html("li", { textContent: `${withTeam(name)} — ${"★".repeat(match.wins[name]) || "no wins yet"}` }, ol));
     const next = match.rounds ? `Round ${match.round + 1} of ${match.rounds}` : `First to ${match.first_to} wins. Next round`;
     html("p", { textContent: `${next} in ${Math.ceil(breakLeft)}s` }, overlay);
   } else if (mode === "finished" && series) {
     html("h3", { textContent: "MATCH OVER" }, overlay);
-    html("p", { textContent: `🏆 ${match.champion} wins the match` }, overlay);
+    html("p", { textContent: `🏆 ${withTeam(match.champion)} wins the match` }, overlay);
     const ol = html("ol", {}, overlay);
     Object.keys(match.wins).sort(byWins).forEach((name) =>
-      html("li", { textContent: `${name} — ${match.wins[name]} round wins, ${match.points[name]} points` }, ol));
+      html("li", { textContent: `${withTeam(name)} — ${match.wins[name]} round wins, ${match.points[name]} points` }, ol));
   } else if (mode === "lobby") {
     html("h3", { textContent: "READY TO LAUNCH" }, overlay);
     if (series) {
@@ -510,9 +515,9 @@ function drawOverlay() {
   } else {
     html("h3", { textContent: "GAME OVER" }, overlay);
     const ranked = [...snap.ships].sort((a, b) => b.score - a.score);
-    if (ranked.length) html("p", { textContent: `🏆 ${ranked[0].name} wins with ${ranked[0].score} points` }, overlay);
+    if (ranked.length) html("p", { textContent: `🏆 ${withTeam(ranked[0].name)} wins with ${ranked[0].score} points` }, overlay);
     const ol = html("ol", {}, overlay);
-    ranked.forEach((s) => html("li", { textContent: `${s.name} — ${s.score}` }, ol));
+    ranked.forEach((s) => html("li", { textContent: `${withTeam(s.name)} — ${s.score}` }, ol));
   }
 }
 
