@@ -46,6 +46,17 @@ class MatchTests(unittest.TestCase):
         self.assertEqual([h["winners"] for h in match.history], [["A"], ["B"], ["A"]])
         self.assertEqual(match.points["A"], 810)
 
+    def test_first_to_n_counts_the_round_wins_of_every_ship_in_a_team(self):
+        ships = packages("A1", "A2", "B1")
+        ships[0].team = ships[1].team = "Red"
+        match = Match(plain_config(seed=5), ships, make_controllers, first_to=2)
+        self.assertFalse(finish(match, {"A1": 300, "A2": 100, "B1": 50}))
+        match.start_round()
+        self.assertTrue(finish(match, {"A1": 10, "A2": 400, "B1": 50}))
+        self.assertEqual(match.wins, {"A1": 1, "A2": 1, "B1": 0})
+        self.assertEqual((match.team_wins, match.champion), ({"Red": 2, "B1": 0}, "Red"))
+        self.assertEqual(match.team_points, {"Red": 810, "B1": 100})
+
     def test_a_match_of_n_rounds_always_plays_them_all_and_the_most_wins_then_points_take_it(self):
         match = Match(plain_config(seed=5), packages("A", "B"), make_controllers, rounds=3)
         self.assertFalse(finish(match, {"A": 300, "B": 100}))

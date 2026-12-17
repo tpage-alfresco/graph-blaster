@@ -161,10 +161,10 @@ def cmd_run(args):
         match.start_round()
     if match.series:
         print(f"\nMatch ({match.goal}): {match.champion} wins the match after {match.round} rounds")
-        width = max(len(n) for n in match.wins)
-        print(f"  {'Ship':<{width}}  Wins  Total points")
-        for name in sorted(match.wins, key=lambda n: (-match.wins[n], -match.points[n])):
-            print(f"  {name:<{width}}  {match.wins[name]:>4}  {match.points[name]:>12}")
+        width = max(len(n) for n in match.team_wins)
+        print(f"  {'Team':<{width}}  Wins  Total points")
+        for name in sorted(match.team_wins, key=lambda n: (-match.team_wins[n], -match.team_points[n])):
+            print(f"  {name:<{width}}  {match.team_wins[name]:>4}  {match.team_points[name]:>12}")
     if cfg.log_dir:
         print(f"\nShip logs are in {cfg.log_dir}/")
 

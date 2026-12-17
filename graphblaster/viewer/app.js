@@ -486,22 +486,22 @@ function drawOverlay() {
   if (overlay.hidden) return;
   const match = snap.match;
   const series = isSeries(match);
-  const byWins = (a, b) => (match.wins[b] - match.wins[a]) || (match.points[b] - match.points[a]);
+  const byWins = (a, b) => (match.team_wins[b] - match.team_wins[a]) || (match.team_points[b] - match.team_points[a]);
   if (mode === "intermission") {
     const last = match.history[match.history.length - 1];
     html("h3", { textContent: `ROUND ${last.round} COMPLETE` }, overlay);
     html("p", { textContent: `🏆 ${last.winners.map(withTeam).join(" & ")} win${last.winners.length > 1 ? "" : "s"} the round` }, overlay);
     const ol = html("ol", {}, overlay);
-    Object.keys(match.wins).sort(byWins).forEach((name) =>
-      html("li", { textContent: `${withTeam(name)} — ${"★".repeat(match.wins[name]) || "no wins yet"}` }, ol));
+    Object.keys(match.team_wins).sort(byWins).forEach((team) =>
+      html("li", { textContent: `${team} — ${"★".repeat(match.team_wins[team]) || "no wins yet"}` }, ol));
     const next = match.rounds ? `Round ${match.round + 1} of ${match.rounds}` : `First to ${match.first_to} wins. Next round`;
     html("p", { textContent: `${next} in ${Math.ceil(breakLeft)}s` }, overlay);
   } else if (mode === "finished" && series) {
     html("h3", { textContent: "MATCH OVER" }, overlay);
-    html("p", { textContent: `🏆 ${withTeam(match.champion)} wins the match` }, overlay);
+    html("p", { textContent: `🏆 ${match.champion} wins the match` }, overlay);
     const ol = html("ol", {}, overlay);
-    Object.keys(match.wins).sort(byWins).forEach((name) =>
-      html("li", { textContent: `${withTeam(name)} — ${match.wins[name]} round wins, ${match.points[name]} points` }, ol));
+    Object.keys(match.team_wins).sort(byWins).forEach((team) =>
+      html("li", { textContent: `${team} — ${match.team_wins[team]} round wins, ${match.team_points[team]} points` }, ol));
   } else if (mode === "lobby") {
     html("h3", { textContent: "READY TO LAUNCH" }, overlay);
     if (series) {

@@ -139,8 +139,9 @@ In `setup`, `state.phase` is `"setup"` (it is `"play"` in `turn`).
 ## Matches
 
 A match is a series of rounds, each on a new map with everyone's points reset to the start. The
-highest score wins a round (a tie is a win for each leader). The host chooses how it ends: either
-the first ship to win N rounds takes the match, or exactly N rounds are played and the most round
-wins (then the most points) takes it. The scoreboard ranks ships, not teams: a team wins when one of its ships does.
+highest score wins a round (a tie is a win for each leader), and that round counts as a win for
+the ship's team. The host chooses how it ends: either the first team to win N rounds takes the
+match, or exactly N rounds are played and the team with the most round wins (then the most
+points) takes it. A ship that is not in a team is a team of one. The scoreboard ranks ships.
 Your code is loaded afresh for every round, so its globals start again, but its saved memory
 (`state.me.memory`) carries on. See [Writing a ship](writing-a-ship.md).

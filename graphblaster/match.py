@@ -1,6 +1,6 @@
-"""A match is a series of rounds on fresh maps, played either until one ship has won N of them
-(`first_to`) or for exactly N rounds (`rounds`). The champion has the most round wins, then the
-most points."""
+"""A match is a series of rounds on fresh maps, played either until one team has won N of them
+(`first_to`) or for exactly N rounds (`rounds`). A team wins a round when one of its ships has the
+top score. The champion is the team with the most round wins, then the most points."""
 
 import copy
 
@@ -17,6 +17,9 @@ class Match:
         self.round = 0
         self.wins = {p.name: 0 for p in packages}
         self.points = {p.name: 0 for p in packages}      # points scored over all finished rounds
+        self.team_of = {p.name: p.team or p.name for p in packages}      # a lone ship is a team of one
+        self.team_wins = {team: 0 for team in self.team_of.values()}     # rounds won by a ship of the team
+        self.team_points = dict(self.team_wins)
         self.history = []                                # one entry per finished round
         self.champion = None
         self.over = not packages                         # nothing to play for without ships
@@ -44,7 +47,8 @@ class Match:
 
     def info(self):
         return {"round": self.round, "first_to": self.first_to, "rounds": self.rounds, "wins": dict(self.wins),
-                "points": dict(self.points), "champion": self.champion, "over": self.over,
+                "points": dict(self.points), "team_wins": dict(self.team_wins),
+                "team_points": dict(self.team_points), "champion": self.champion, "over": self.over,
                 "history": copy.deepcopy(self.history)}
 
     def finish_round(self):
@@ -54,8 +58,11 @@ class Match:
         winners = sorted(name for name, score in scores.items() if score == best) if scores else []
         for name in winners:
             self.wins[name] += 1
+        for team in {self.team_of[name] for name in winners}:
+            self.team_wins[team] += 1
         for name, score in scores.items():
             self.points[name] += score
+            self.team_points[self.team_of[name]] += score
         stats = {s.name: {"deliveries": s.deliveries, "pickups": s.pickups, "deaths": s.deaths, "kills": s.kills,
                           "victims": dict(s.victims), "self_kills": s.self_kills, "crashes": s.crashes,
                           "bombs_dropped": s.bombs_dropped, "earned": s.earned, "spent": s.spent,
@@ -63,12 +70,12 @@ class Match:
         self.history.append({"round": self.round, "seed": self.game.cfg.seed,
                              "winners": winners, "scores": scores, "stats": stats})
         if self.rounds:
-            leaders = list(self.wins) if self.round >= self.rounds else []
+            leaders = list(self.team_wins) if self.round >= self.rounds else []
         else:
-            leaders = [name for name, won in self.wins.items() if won >= self.first_to]
+            leaders = [team for team, won in self.team_wins.items() if won >= self.first_to]
         if leaders or not scores:
-            # If several ships reach the target together, most wins then most points decides.
-            self.champion = max(leaders, key=lambda n: (self.wins[n], self.points[n], n)) if leaders else None
+            # If several teams reach the target together, most wins then most points decides.
+            self.champion = max(leaders, key=lambda t: (self.team_wins[t], self.team_points[t], t)) if leaders else None
             self.over = True
         self.game.match_info = self.info()
         self.game.close()                                # the round is over: free the ship workers
